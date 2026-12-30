@@ -1,4 +1,4 @@
-FROM node:16.13.1-alpine3.15
+FROM node:22.24.0-alpine
 
 COPY entrypoint.sh /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
