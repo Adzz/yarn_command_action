@@ -9,7 +9,13 @@ if [ -e node_modules/.bin/jest ]; then
 else
     echo "## Your environment is not ready yet. Installing modules..."
     if [ -f yarn.lock ]; then
-        setup="yarn --non-interactive --silent --ignore-scripts --production=false &&"
+        if [ -f .yarnrc.yml ]; then
+            # Yarn 2 and up (berry). It has different flags to yarn 1: --immutable fails if the
+            # lockfile would change and --mode=skip-build is its --ignore-scripts.
+            setup="yarn install --immutable --mode=skip-build &&"
+        else
+            setup="yarn --non-interactive --silent --ignore-scripts --production=false &&"
+        fi
     else
         if [ -f package-lock.json ]; then
             setup="NODE_ENV=test npm ci --ignore-scripts &&"
